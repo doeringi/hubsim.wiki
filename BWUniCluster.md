@@ -41,3 +41,17 @@ Ensure that you are in your workspace directory.
 `enroot start --mount $(pwd):/app --rw hubsim bash`
 
 This will mount the current workspace directory to the /app folder in the docker container. Any files are accessible in the docker container from there and persisted on the workspace folder.
+
+# Multiple Sessions
+
+Run multiple sessions on cluster node with the following commands.
+
+Slurm: `srun --jobid=xxxxx --pty /bin/bash`
+
+Your jobid is given to you upon allocation. Alternatively get it by running: `squeue`.
+
+If you haven't started your enroot container yet, start it as usual in the first session.
+
+Enter the container from your second session: `enroot exec -- PID bash` 
+
+Get PID from `enroot list --fancy`
