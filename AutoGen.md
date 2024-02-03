@@ -18,6 +18,11 @@ Link: https://microsoft.github.io/autogen/blog/2023/07/14/Local-LLMs/
 
 From the documentation follow the instructions to clone FastChat and Initiate Server.
 
+FastChat includes several parameters that can be set. If the model is very large the parameter `--num-gpus` has to be set. Specific GPU ids can be selected during loading with `--gpu`.
+
+Example:
+`python3 -m fastchat.serve.cli --model-path lmsys/vicuna-7b-v1.5 --gpu 0,1,2 --num-gpus 2`
+
 **Note:** 
 
 1. Deprecation Bug in FastChat Source Code 
