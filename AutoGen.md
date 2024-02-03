@@ -23,6 +23,13 @@ FastChat includes several parameters that can be set. If the model is very large
 Example:
 `python3 -m fastchat.serve.cli --model-path lmsys/vicuna-7b-v1.5 --gpu 0,1,2 --num-gpus 2`
 
+To load multiple models use the following command structure:
+
+`# worker 0
+CUDA_VISIBLE_DEVICES=0 python3 -m fastchat.serve.model_worker --model-path lmsys/vicuna-7b-v1.5 --controller http://localhost:21001 --port 31000 --worker http://localhost:31000
+# worker 1
+CUDA_VISIBLE_DEVICES=1 python3 -m fastchat.serve.model_worker --model-path lmsys/fastchat-t5-3b-v1.0 --controller http://localhost:21001 --port 31001 --worker http://localhost:31001`
+
 **Note:** 
 
 1. Deprecation Bug in FastChat Source Code 
