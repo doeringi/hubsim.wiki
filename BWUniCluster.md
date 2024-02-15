@@ -36,7 +36,7 @@ Docs: https://wiki.bwhpc.de/e/BwUniCluster2.0/Batch_Queues
 
 # Start Container and Mount Workspace
 
-Ensure that you are in your workspace directory.
+Ensure that you are in your workspace directory (e.g. by `cd $(ws_find hubsim)`).
 
 `enroot start --mount $(pwd):/app --rw hubsim bash`
 
